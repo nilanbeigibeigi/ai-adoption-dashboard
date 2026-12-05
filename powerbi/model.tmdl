@@ -1,0 +1,182 @@
+createOrReplace
+
+	table employees
+
+		column employee_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: employee_id
+
+		column department
+			dataType: string
+			summarizeBy: none
+			sourceColumn: department
+
+		column level
+			dataType: string
+			summarizeBy: none
+			sourceColumn: level
+
+		column location
+			dataType: string
+			summarizeBy: none
+			sourceColumn: location
+
+		partition employees = m
+			mode: import
+			source =
+					let
+					    Source = Csv.Document(File.Contents("C:\Users\Owner\MGM-Demo\ai-adoption-dashboard\data\employees.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					    Typed = Table.TransformColumnTypes(Promoted,{{"employee_id", type text}, {"department", type text}, {"level", type text}, {"location", type text}})
+					in
+					    Typed
+
+	table licenses
+
+		column employee_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: employee_id
+
+		column tool
+			dataType: string
+			summarizeBy: none
+			sourceColumn: tool
+
+		column assigned_week
+			dataType: dateTime
+			formatString: Short Date
+			summarizeBy: none
+			sourceColumn: assigned_week
+
+		column seat_cost_month
+			dataType: int64
+			formatString: 0
+			summarizeBy: sum
+			sourceColumn: seat_cost_month
+
+		column is_used = VAR e = licenses[employee_id] VAR t = licenses[tool] RETURN IF(COUNTROWS(FILTER(weekly_usage, weekly_usage[employee_id] = e && weekly_usage[tool] = t)) > 0, 1, 0)
+			dataType: int64
+			formatString: 0
+			summarizeBy: sum
+
+		partition licenses = m
+			mode: import
+			source =
+					let
+					    Source = Csv.Document(File.Contents("C:\Users\Owner\MGM-Demo\ai-adoption-dashboard\data\licenses.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					    Typed = Table.TransformColumnTypes(Promoted,{{"employee_id", type text}, {"tool", type text}, {"assigned_week", type date}, {"seat_cost_month", Int64.Type}})
+					in
+					    Typed
+
+	table weekly_usage
+
+		column week_start
+			dataType: dateTime
+			formatString: Short Date
+			summarizeBy: none
+			sourceColumn: week_start
+
+		column employee_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: employee_id
+
+		column department
+			dataType: string
+			summarizeBy: none
+			sourceColumn: department
+
+		column tool
+			dataType: string
+			summarizeBy: none
+			sourceColumn: tool
+
+		column sessions
+			dataType: int64
+			formatString: 0
+			summarizeBy: sum
+			sourceColumn: sessions
+
+		column prompts
+			dataType: int64
+			formatString: 0
+			summarizeBy: sum
+			sourceColumn: prompts
+
+		column tokens_k
+			dataType: double
+			formatString: 0.0
+			summarizeBy: sum
+			sourceColumn: tokens_k
+
+		column minutes_saved
+			dataType: double
+			formatString: 0.0
+			summarizeBy: sum
+			sourceColumn: minutes_saved
+
+		column satisfaction
+			dataType: int64
+			formatString: 0
+			summarizeBy: average
+			sourceColumn: satisfaction
+
+		measure 'Active Users' = DISTINCTCOUNT(weekly_usage[employee_id])
+			formatString: #,0
+
+		measure 'Active Users (Latest Week)' = VAR lw = CALCULATE(MAX(weekly_usage[week_start]), ALL(weekly_usage)) RETURN CALCULATE(DISTINCTCOUNT(weekly_usage[employee_id]), weekly_usage[week_start] = lw)
+			formatString: #,0
+
+		measure 'WAU Change vs 4 Weeks' = VAR lw = CALCULATE(MAX(weekly_usage[week_start]), ALL(weekly_usage)) RETURN CALCULATE(DISTINCTCOUNT(weekly_usage[employee_id]), weekly_usage[week_start] = lw) - CALCULATE(DISTINCTCOUNT(weekly_usage[employee_id]), weekly_usage[week_start] = lw - 28)
+			formatString: +#,0;-#,0;0
+
+		measure 'Hours Saved' = DIVIDE(SUM(weekly_usage[minutes_saved]), 60)
+			formatString: #,0
+
+		measure 'Value Saved' = [Hours Saved] * 45
+			formatString: \$#,0
+
+		measure 'Seat Cost' = SUMX(licenses, licenses[seat_cost_month] * DIVIDE(DATEDIFF(licenses[assigned_week], DATE(2026, 11, 30), DAY), 30.4))
+			formatString: \$#,0
+
+		measure 'ROI (x)' = DIVIDE([Value Saved], [Seat Cost])
+			formatString: 0.0"x"
+
+		measure 'Seats Paid' = COUNTROWS(licenses)
+			formatString: #,0
+
+		measure 'Seats Used' = SUM(licenses[is_used])
+			formatString: #,0
+
+		measure 'Seat Utilization %' = DIVIDE([Seats Used], [Seats Paid])
+			formatString: 0.0%
+
+		measure 'Unused Seat Cost per Month' = CALCULATE(SUM(licenses[seat_cost_month]), licenses[is_used] = 0)
+			formatString: \$#,0
+
+		measure 'Adoption % (Last 4 Weeks)' = VAR lw = CALCULATE(MAX(weekly_usage[week_start]), ALL(weekly_usage)) RETURN DIVIDE(CALCULATE(DISTINCTCOUNT(weekly_usage[employee_id]), weekly_usage[week_start] > lw - 28), COUNTROWS(employees))
+			formatString: 0.0%
+
+		measure 'Avg Satisfaction' = AVERAGE(weekly_usage[satisfaction])
+			formatString: 0.00
+
+		partition weekly_usage = m
+			mode: import
+			source =
+					let
+					    Source = Csv.Document(File.Contents("C:\Users\Owner\MGM-Demo\ai-adoption-dashboard\data\weekly_usage.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					    Typed = Table.TransformColumnTypes(Promoted,{{"week_start", type date}, {"employee_id", type text}, {"department", type text}, {"tool", type text}, {"sessions", Int64.Type}, {"prompts", Int64.Type}, {"tokens_k", type number}, {"minutes_saved", type number}, {"satisfaction", Int64.Type}})
+					in
+					    Typed
+
+	relationship usage_employee
+		fromColumn: weekly_usage.employee_id
+		toColumn: employees.employee_id
+
+	relationship license_employee
+		fromColumn: licenses.employee_id
+		toColumn: employees.employee_id

@@ -26,6 +26,7 @@ are used, so about $9,600 a month goes to unused licenses. Operations lags behin
 ## Files
 
 ```
+powerbi/                # .pbix report, TMDL model, screenshot
 index.html              # live web dashboard (D3.js), hosted on GitHub Pages
 generate_data.py        # creates the 4 CSVs (change the seed or rules to get new data)
 data/employees.csv      # 320 employees: department, level, location
@@ -36,7 +37,18 @@ data/weekly_usage.csv   # ~13,300 rows: one per person × tool × week (sessions
 
 Run: `python generate_data.py`
 
-## Build it in Power BI (about 45 minutes)
+## Power BI version
+
+`powerbi/AI_Adoption_Dashboard.pbix` is the finished report (open it in Power BI Desktop).
+`powerbi/model.tmdl` is the full semantic model as code: 3 tables, 2 relationships, 1 calculated
+column and 13 DAX measures. Paste it into **TMDL view → Apply** to rebuild the model in seconds.
+
+> The CSV paths in the model point to `C:\Users\Owner\MGM-Demo\ai-adoption-dashboard\data\`.
+> If you clone the repo somewhere else, update the 3 file paths in Power Query (Transform data → Data source settings).
+
+![Power BI report](powerbi/powerbi_screenshot.png)
+
+## Build it yourself in Power BI (about 45 minutes)
 
 ### 1. Load the data
 Get Data → Text/CSV → load all 4 files. In Power Query, set `week_start` and `assigned_week` to **Date**,
