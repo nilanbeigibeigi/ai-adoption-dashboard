@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Adoption Dashboard – Northpeak Retail (synthetic data)</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--font-anthropic-sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-anthropic-serif:Georgia,'Times New Roman',serif;
+--color-fg:#1f1e1d;--color-fg-muted:#6b6a68;--color-bg:#faf9f7;--color-panel:#ffffff;--color-border-line:#e6e3de;--color-ok:#2e7d4f;--color-warn:#b7791f;--color-bad:#c0392b;
+--cds-font-size-caption:13px;--cds-font-size-body:16px;--cds-font-size-heading:18px;--cds-font-size-title:32px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:32px;--cds-pad-sm:8px;--cds-pad-lg:18px;--cds-radius:10px;
+--cds-chart-grid:#eeebe6;--cds-chart-axis:#cfcac2;--cds-text-secondary:#6b6a68;--cds-surface-popover:#fff;--cds-border:#e6e3de;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.12);--accent:#c96442}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ecebe8;--color-fg-muted:#a3a19c;--color-bg:#1d1c1b;--color-panel:#262524;--color-border-line:#3a3835;--cds-chart-grid:#34322f;--cds-chart-axis:#4a4844;--cds-text-secondary:#a3a19c;--cds-surface-popover:#2c2b29;--cds-border:#3a3835}}
+body{margin:0;background:var(--color-bg)} .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+.dash-skeleton:empty{display:block;min-height:1.2em;background:var(--cds-chart-grid);border-radius:6px}
+.aid-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)} .aid-foot a{color:inherit}
+
+.aid { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.aid-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.aid-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.aid-take { font-size: var(--cds-font-size-body); margin: var(--cds-gap-md) 0 0; max-width: 62em; line-height: 1.5; }
+.aid-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+.aid-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.aid-card-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.aid-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.aid-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.aid-good { color: var(--color-ok); }
+.aid-bad { color: var(--color-bad); }
+.aid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+.aid-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.aid-cap { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+.aid-chart { position: relative; min-height: 120px; } #chart-wau { min-height: 240px; }
+.aid-bars { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.aid-bar-row { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.aid-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aid-bar-track { height: 14px; background: var(--cds-chart-grid); border-radius: 3px; overflow: hidden; }
+.aid-bar-fill { height: 100%; border-radius: 3px; }
+.aid-bar-val { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+.aid-svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.aid-svg .domain, .aid-svg .tick line { stroke: var(--cds-chart-axis); }
+.aid-svg .aid-gridline line { stroke: var(--cds-chart-grid); }
+.aid-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.aid-table-wrap { overflow-x: auto; }
+.aid-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.aid-table th, .aid-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); text-align: right; }
+.aid-table th:first-child, .aid-table td:first-child { text-align: left; }
+.aid-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.aid details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aid details li { margin-bottom: var(--cds-gap-xs); }
+</style></head>
+<body><div class="wrap">
+
+<div class="aid" data-read lang="en">
+  <header id="overview">
+    <h1 class="aid-title">AI Adoption at Northpeak Retail</h1>
+    <p class="aid-sub">Fictional company · synthetic data · Jun 1 – Nov 29, 2026 (26 weeks) · 320 employees · 5 AI tools</p>
+    <p class="aid-take">AI tools saved about <b data-draw="t-hours" data-source="kpis" data-field="hours_saved" data-row="0">—</b> hours of work, but only <b data-draw="t-util" data-source="kpis" data-field="seat_util_pct" data-row="0">—</b> of paid seats are actually used, so about <b data-draw="t-waste" data-source="kpis" data-field="unused_cost_month" data-row="0">—</b> a month goes to unused licenses. <b data-draw="t-lowdept" data-source="kpis" data-field="lowest_dept" data-row="0">—</b> is furthest behind, with <b data-draw="t-lowpct" data-source="kpis" data-field="lowest_adoption_pct" data-row="0">—</b> of staff active in the last 4 weeks.</p>
+  </header>
+
+  <section class="aid-kpis" id="kpis">
+    <div class="aid-card" id="card-wau">
+      <span class="aid-card-label">Weekly active users · latest week</span>
+      <span class="aid-big dash-skeleton" data-draw="k-wau" data-source="kpis" data-field="wau_latest" data-row="0"></span>
+      <span class="aid-note"><span data-draw="k-wauchg" data-source="kpis" data-field="wau_change" data-row="0">—</span> vs 4 weeks earlier</span>
+    </div>
+    <div class="aid-card" id="card-hours">
+      <span class="aid-card-label">Hours saved · 26 weeks</span>
+      <span class="aid-big dash-skeleton" data-draw="k-hours" data-source="kpis" data-field="hours_saved" data-row="0"></span>
+      <span class="aid-note">Worth <span data-draw="k-value" data-source="kpis" data-field="value_cad" data-row="0">—</span> at <span data-draw="rate">—</span>/hour</span>
+    </div>
+    <div class="aid-card" id="card-roi">
+      <span class="aid-card-label">Return on seat spend · 26 weeks</span>
+      <span class="aid-big dash-skeleton" data-draw="k-roi" data-source="kpis" data-field="roi_x" data-row="0"></span>
+      <span class="aid-note">Seats cost <span data-draw="k-cost" data-source="kpis" data-field="seat_cost_cad" data-row="0">—</span> in total</span>
+    </div>
+    <div class="aid-card" id="card-util">
+      <span class="aid-card-label">Seat utilization · paid seats in use</span>
+      <span class="aid-big dash-skeleton" data-draw="k-util" data-source="kpis" data-field="seat_util_pct" data-row="0"></span>
+      <span class="aid-note"><span data-draw="k-unused" data-source="kpis" data-field="seats_unused" data-row="0">—</span> unused seats · <span data-draw="k-waste" data-source="kpis" data-field="unused_cost_month" data-row="0">—</span>/month</span>
+    </div>
+  </section>
+
+  <section id="trend">
+    <h2 class="aid-h">Weekly active users</h2>
+    <p class="aid-cap">People who used at least one AI tool that week. Tools launched in waves from June to August.</p>
+    <div class="aid-chart dash-skeleton" id="chart-wau" data-draw="wau" data-source="weekly"></div>
+  </section>
+
+  <div class="aid-grid">
+    <section id="tools">
+      <h2 class="aid-h">Hours saved by tool</h2>
+      <p class="aid-cap">Self-reported minutes saved per session, summed over 26 weeks.</p>
+      <div class="aid-chart dash-skeleton" id="chart-tool-hours" data-draw="tool-hours" data-source="by_tool"></div>
+    </section>
+    <section id="seats">
+      <h2 class="aid-h">Seat utilization by tool</h2>
+      <p class="aid-cap">Share of paid licenses that were used at least once.</p>
+      <div class="aid-chart dash-skeleton" id="chart-tool-util" data-draw="tool-util" data-source="by_tool"></div>
+    </section>
+  </div>
+
+  <section id="departments">
+    <h2 class="aid-h">Adoption by department</h2>
+    <p class="aid-cap">Share of each department's staff who used any AI tool in the last 4 weeks.</p>
+    <div class="aid-chart dash-skeleton" id="chart-dept" data-draw="dept" data-source="by_dept"></div>
+  </section>
+
+  <section id="dept-table">
+    <h2 class="aid-h">Department detail</h2>
+    <div class="aid-table-wrap">
+      <table class="aid-table" data-source="by_dept" data-row-key="department">
+        <thead><tr>
+          <th data-field="department">Department</th>
+          <th data-field="headcount">Headcount</th>
+          <th data-field="active_users">Active (4 wks)</th>
+          <th data-field="adoption_pct">Adoption</th>
+          <th data-field="hours_saved">Hours saved</th>
+          <th data-field="hours_per_person">Hours / person</th>
+        </tr></thead>
+        <tbody data-draw="dept-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="definitions">
+    <summary>How these numbers are worked out</summary>
+    <ul>
+      <li><b>Active user:</b> someone with at least one AI session in that week (or, for adoption, in the last 4 weeks of data).</li>
+      <li><b>Hours saved:</b> minutes saved per session as logged by each tool, summed and divided by 60.</li>
+      <li><b>Value:</b> hours saved × a fixed staff cost of <span data-draw="rate">—</span>/hour.</li>
+      <li><b>Seat cost:</b> each license's monthly price × the months from its assignment to Nov 30, 2026.</li>
+      <li><b>Seat utilization:</b> licenses used at least once ÷ licenses paid for.</li>
+      <li>All data is synthetic, made by a Python script for a fictional company, for portfolio use.</li>
+    </ul>
+  </details>
+
+  <p class="aid-foot">Synthetic data generated by <a href="generate_data.py">generate_data.py</a> · Built by Nilan Beigi · Python, D3.js, Power BI-ready CSVs · <a href="https://github.com/nilanbeigibeigi/ai-adoption-dashboard">Source on GitHub</a></p>
+</div>
+</div>
+
+<script>
+window.dash = (() => {
+  const store = {}, calcs = [], draws = {};
+  const colors = ['var(--accent)'];
+  const data = (id) => store[id] ? { status: 'ok', data: store[id] } : { status: 'loading', data: [] };
+  const calc = (id, spec) => calcs.push([id, spec]);
+  const draw = (name, fn) => { (draws[name] = draws[name] || []).push(fn); };
+  const runAll = () => { for (const [name, fns] of Object.entries(draws)) document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => fns.forEach((f) => f(el))); };
+  const load = async (files) => {
+    const entries = await Promise.all(Object.entries(files).map(async ([id, url]) => [id, d3.csvParse(await (await fetch(url)).text())]));
+    for (const [id, rows] of entries) store[id] = rows;
+    let pending = [...calcs];
+    while (pending.length) {
+      const next = [];
+      for (const [id, spec] of pending) {
+        if (spec.inputs.every((i) => store[i])) store[id] = spec.fn(...spec.inputs.map((i) => store[i]));
+        else next.push([id, spec]);
+      }
+      if (next.length === pending.length) break;
+      pending = next;
+    }
+    runAll();
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(runAll, 150); });
+  };
+  return { data, calc, draw, colors, load };
+})();
+</script>
+
+<script>
+window.AID_RATE = 45; // fixed staff cost per hour (CAD), chosen for this demo
+window.aidF = {
+  int: d3.format(','),
+  money: (v) => '$' + d3.format(',')(Math.round(v)),
+  pct: (v) => d3.format('.1f')(v) + '%',
+};
+window.aidLastWeeks = (usage, n) => [...new Set(usage.map((r) => r.week_start))].sort().slice(-n);
+
+dash.calc('weekly', {
+  inputs: ['usage'],
+  title: 'Weekly active users and hours saved',
+  description: 'For each week: distinct people with any AI session, and hours saved.',
+  fn: (usage) => {
+    const m = new Map();
+    for (const r of usage) {
+      let w = m.get(r.week_start);
+      if (!w) { w = { week_start: r.week_start, users: new Set(), min: 0 }; m.set(r.week_start, w); }
+      w.users.add(r.employee_id);
+      w.min += +r.minutes_saved;
+    }
+    return [...m.values()].sort((a, b) => (a.week_start < b.week_start ? -1 : 1))
+      .map((w) => ({ week_start: w.week_start, active_users: w.users.size, hours_saved: Math.round(w.min / 60) }));
+  },
+});
+
+dash.calc('by_tool', {
+  inputs: ['usage', 'licenses'],
+  title: 'Hours saved and seat use by tool',
+  description: 'Per tool: hours saved, licenses paid, licenses used at least once.',
+  fn: (usage, licenses) => {
+    const t = new Map();
+    const get = (k) => { if (!t.has(k)) t.set(k, { tool: k, min: 0, paid: 0, used: new Set() }); return t.get(k); };
+    for (const l of licenses) get(l.tool).paid += 1;
+    for (const r of usage) { const g = get(r.tool); g.min += +r.minutes_saved; g.used.add(r.employee_id); }
+    return [...t.values()].map((g) => ({
+      tool: g.tool,
+      hours_saved: Math.round(g.min / 60),
+      seats_paid: g.paid,
+      seats_used: g.used.size,
+      util_pct: Math.round((g.used.size / g.paid) * 1000) / 10,
+    })).sort((a, b) => b.hours_saved - a.hours_saved);
+  },
+});
+
+dash.calc('by_dept', {
+  inputs: ['usage', 'employees'],
+  title: 'Adoption by department',
+  description: 'Per department: headcount, people active in the last 4 weeks, and hours saved over 26 weeks.',
+  fn: (usage, employees) => {
+    const last4 = new Set(window.aidLastWeeks(usage, 4));
+    const d = new Map();
+    for (const e of employees) {
+      if (!d.has(e.department)) d.set(e.department, { department: e.department, headcount: 0, active: new Set(), min: 0 });
+      d.get(e.department).headcount += 1;
+    }
+    for (const r of usage) {
+      const g = d.get(r.department); if (!g) continue;
+      g.min += +r.minutes_saved;
+      if (last4.has(r.week_start)) g.active.add(r.employee_id);
+    }
+    return [...d.values()].map((g) => ({
+      department: g.department,
+      headcount: g.headcount,
+      active_users: g.active.size,
+      adoption_pct: Math.round((g.active.size / g.headcount) * 1000) / 10,
+      hours_saved: Math.round(g.min / 60),
+      hours_per_person: Math.round((g.min / 60 / g.headcount) * 10) / 10,
+    })).sort((a, b) => b.adoption_pct - a.adoption_pct);
+  },
+});
+
+dash.calc('kpis', {
+  inputs: ['weekly', 'usage', 'licenses', 'by_dept'],
+  title: 'Headline figures',
+  description: 'Latest weekly users, total hours and value, seat cost, return, seat use and the lowest-adoption department.',
+  fn: (weekly, usage, licenses, byDept) => {
+    if (!weekly.length || !byDept.length) return [];
+    const last = weekly[weekly.length - 1];
+    const prev = weekly[Math.max(0, weekly.length - 5)];
+    const minutes = usage.reduce((s, r) => s + +r.minutes_saved, 0);
+    const hours = Math.round(minutes / 60);
+    const value = hours * window.AID_RATE;
+    const end = Date.UTC(2026, 10, 30);
+    let cost = 0, unusedMonthly = 0, unused = 0;
+    const used = new Set(usage.map((r) => r.employee_id + '|' + r.tool));
+    for (const l of licenses) {
+      const start = Date.parse(l.assigned_week + 'T00:00:00Z');
+      const months = Math.max(0, (end - start) / 86400000 / 30.4);
+      cost += months * +l.seat_cost_month;
+      if (!used.has(l.employee_id + '|' + l.tool)) { unused += 1; unusedMonthly += +l.seat_cost_month; }
+    }
+    const low = byDept.reduce((a, b) => (b.adoption_pct < a.adoption_pct ? b : a));
+    return [{
+      wau_latest: last.active_users,
+      wau_change: last.active_users - prev.active_users,
+      hours_saved: hours,
+      value_cad: value,
+      seat_cost_cad: Math.round(cost),
+      roi_x: Math.round((value / cost) * 10) / 10,
+      seats_paid: licenses.length,
+      seats_unused: unused,
+      seat_util_pct: Math.round(((licenses.length - unused) / licenses.length) * 1000) / 10,
+      unused_cost_month: unusedMonthly,
+      lowest_dept: low.department,
+      lowest_adoption_pct: low.adoption_pct,
+    }];
+  },
+});
+</script>
+<script>
+// Headline numbers and the takeaway sentence
+const kpiDraws = {
+  'k-wau': ['wau_latest', (v) => aidF.int(v)],
+  'k-hours': ['hours_saved', (v) => aidF.int(v)],
+  'k-value': ['value_cad', (v) => aidF.money(v)],
+  'k-roi': ['roi_x', (v) => d3.format('.1f')(v) + '×'],
+  'k-cost': ['seat_cost_cad', (v) => aidF.money(v)],
+  'k-util': ['seat_util_pct', (v) => aidF.pct(v)],
+  'k-unused': ['seats_unused', (v) => aidF.int(v)],
+  'k-waste': ['unused_cost_month', (v) => aidF.money(v)],
+  't-hours': ['hours_saved', (v) => aidF.int(v)],
+  't-util': ['seat_util_pct', (v) => aidF.pct(v)],
+  't-waste': ['unused_cost_month', (v) => aidF.money(v)],
+  't-lowdept': ['lowest_dept', (v) => v],
+  't-lowpct': ['lowest_adoption_pct', (v) => aidF.pct(v)],
+};
+for (const [name, [field, fmt]] of Object.entries(kpiDraws)) {
+  dash.draw(name, (el) => {
+    const k = dash.data('kpis');
+    if (k.status !== 'ok' || !k.data || !k.data.length) {
+      if (k.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.textContent = k.status === 'error' ? 'n/a' : '—';
+      return;
+    }
+    el.classList.remove('dash-skeleton');
+    el.textContent = fmt(k.data[0][field]);
+  });
+}
+dash.draw('k-wauchg', (el) => {
+  const k = dash.data('kpis');
+  if (k.status !== 'ok' || !k.data || !k.data.length) { el.textContent = '—'; return; }
+  const v = k.data[0].wau_change;
+  el.textContent = (v > 0 ? '+' : v < 0 ? '−' : '') + aidF.int(Math.abs(v));
+  el.className = v > 0 ? 'aid-good' : v < 0 ? 'aid-bad' : '';
+});
+dash.draw('rate', (el) => { el.textContent = '$' + window.AID_RATE; });
+</script>
+<script>
+// Horizontal bar helper (HTML bars, values printed)
+window.aidBars = function (el, rows, labelKey, valueKey, fmt, max) {
+  const top = max ?? d3.max(rows, (r) => r[valueKey]) ?? 1;
+  const wrap = document.createElement('div');
+  wrap.className = 'aid-bars';
+  for (const r of rows) {
+    const row = document.createElement('div'); row.className = 'aid-bar-row';
+    const lab = document.createElement('span'); lab.className = 'aid-bar-label'; lab.textContent = r[labelKey];
+    const track = document.createElement('div'); track.className = 'aid-bar-track';
+    const fill = document.createElement('div'); fill.className = 'aid-bar-fill';
+    fill.style.width = Math.max(1, (r[valueKey] / top) * 100) + '%';
+    fill.style.background = dash.colors[0];
+    track.appendChild(fill);
+    const val = document.createElement('span'); val.className = 'aid-bar-val'; val.textContent = fmt(r);
+    row.append(lab, track, val);
+    wrap.appendChild(row);
+  }
+  el.replaceChildren(wrap);
+};
+window.aidState = function (el, d) {
+  if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return true; }
+  if (d.status === 'loading') return false;
+  el.classList.remove('dash-skeleton');
+  el.textContent = d.status === 'error' ? 'This chart could not load.' : '—';
+  return false;
+};
+
+dash.draw('tool-hours', (el) => {
+  const d = dash.data('by_tool');
+  if (!aidState(el, d)) return;
+  aidBars(el, d.data, 'tool', 'hours_saved', (r) => aidF.int(r.hours_saved) + ' h');
+});
+dash.draw('tool-util', (el) => {
+  const d = dash.data('by_tool');
+  if (!aidState(el, d)) return;
+  const rows = [...d.data].sort((a, b) => b.util_pct - a.util_pct);
+  aidBars(el, rows, 'tool', 'util_pct', (r) => aidF.pct(r.util_pct) + ' (' + r.seats_used + '/' + r.seats_paid + ')', 100);
+});
+dash.draw('dept', (el) => {
+  const d = dash.data('by_dept');
+  if (!aidState(el, d)) return;
+  aidBars(el, d.data, 'department', 'adoption_pct', (r) => aidF.pct(r.adoption_pct), 100);
+});
+dash.draw('dept-rows', (tb) => {
+  const d = dash.data('by_dept');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement('tr');
+    const cells = [r.department, aidF.int(r.headcount), aidF.int(r.active_users), aidF.pct(r.adoption_pct), aidF.int(r.hours_saved), d3.format('.1f')(r.hours_per_person)];
+    for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }
+    return tr;
+  }));
+});
+</script>
+<script>
+// Weekly active users line chart with tooltip
+dash.draw('wau', (el) => {
+  const d = dash.data('weekly');
+  if (!aidState(el, d)) return;
+  const rows = d.data.map((r) => ({ ...r, date: d3.utcParse('%Y-%m-%d')(r.week_start) }));
+  const W = Math.max(280, el.clientWidth), H = 240;
+  const m = { top: 12, right: 16, bottom: 28, left: 44 };
+  const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.date)).range([m.left, W - m.right]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.active_users) * 1.1]).nice().range([H - m.bottom, m.top]);
+  const svg = d3.create('svg').attr('class', 'aid-svg').attr('width', W).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Line chart of weekly active AI users from June to November 2026');
+  svg.append('g').attr('class', 'aid-gridline').attr('transform', `translate(${m.left},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.left - m.right)).tickFormat(''))
+    .call((g) => g.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+    .call(d3.axisBottom(x).ticks(d3.utcMonth.every(1)).tickFormat(d3.utcFormat('%b')));
+  svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(4))
+    .call((g) => g.select('.domain').remove());
+  svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2)
+    .attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r.active_users)));
+  svg.append('g').selectAll('circle').data(rows).join('circle')
+    .attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r.active_users)).attr('r', 2.5).style('fill', dash.colors[0]);
+  const focus = svg.append('circle').attr('r', 5).style('fill', dash.colors[0]).style('display', 'none');
+  const tip = document.createElement('div'); tip.className = 'aid-tip'; tip.hidden = true;
+  const bis = d3.bisector((r) => r.date).center;
+  svg.on('pointermove', (ev) => {
+    const [px] = d3.pointer(ev);
+    const r = rows[bis(rows, x.invert(px))];
+    if (!r) return;
+    focus.style('display', null).attr('cx', x(r.date)).attr('cy', y(r.active_users));
+    tip.hidden = false;
+    tip.textContent = 'Week of ' + d3.utcFormat('%b %-d')(r.date) + ': ' + aidF.int(r.active_users) + ' users · ' + aidF.int(r.hours_saved) + ' h saved';
+    const left = Math.min(Math.max(0, x(r.date) - 90), W - 200);
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(0, y(r.active_users) - 44) + 'px';
+  });
+  svg.on('pointerleave', () => { focus.style('display', 'none'); tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+</script>
+
+<script>
+dash.load({ usage: 'data/weekly_usage.csv', licenses: 'data/licenses.csv', employees: 'data/employees.csv' });
+</script>
+</body></html>

@@ -1,0 +1,321 @@
+employee_id,department,level,location
+E1000,Sales,Specialist,Vancouver
+E1001,Sales,Associate,Vancouver
+E1002,Sales,Specialist,Vancouver
+E1003,Sales,Associate,Burnaby
+E1004,Sales,Specialist,Vancouver
+E1005,Sales,Specialist,Remote
+E1006,Sales,Associate,Surrey
+E1007,Sales,Manager,Remote
+E1008,Sales,Associate,Burnaby
+E1009,Sales,Associate,Remote
+E1010,Sales,Associate,Surrey
+E1011,Sales,Specialist,Vancouver
+E1012,Sales,Director,Remote
+E1013,Sales,Specialist,Surrey
+E1014,Sales,Specialist,Vancouver
+E1015,Sales,Associate,Vancouver
+E1016,Sales,Manager,Vancouver
+E1017,Sales,Manager,Burnaby
+E1018,Sales,Associate,Burnaby
+E1019,Sales,Specialist,Vancouver
+E1020,Sales,Specialist,Burnaby
+E1021,Sales,Associate,Surrey
+E1022,Sales,Director,Burnaby
+E1023,Sales,Specialist,Burnaby
+E1024,Sales,Manager,Surrey
+E1025,Sales,Manager,Surrey
+E1026,Sales,Associate,Remote
+E1027,Sales,Associate,Surrey
+E1028,Sales,Associate,Surrey
+E1029,Sales,Specialist,Surrey
+E1030,Sales,Associate,Burnaby
+E1031,Sales,Associate,Vancouver
+E1032,Sales,Associate,Burnaby
+E1033,Sales,Associate,Remote
+E1034,Sales,Specialist,Remote
+E1035,Sales,Manager,Vancouver
+E1036,Sales,Specialist,Vancouver
+E1037,Sales,Associate,Surrey
+E1038,Sales,Associate,Remote
+E1039,Sales,Specialist,Surrey
+E1040,Sales,Director,Burnaby
+E1041,Sales,Specialist,Burnaby
+E1042,Sales,Associate,Burnaby
+E1043,Sales,Specialist,Vancouver
+E1044,Sales,Specialist,Remote
+E1045,Sales,Manager,Surrey
+E1046,Sales,Associate,Burnaby
+E1047,Sales,Associate,Remote
+E1048,Sales,Manager,Burnaby
+E1049,Sales,Specialist,Surrey
+E1050,Sales,Specialist,Remote
+E1051,Sales,Specialist,Burnaby
+E1052,Sales,Specialist,Remote
+E1053,Sales,Associate,Remote
+E1054,Sales,Associate,Burnaby
+E1055,Marketing,Specialist,Burnaby
+E1056,Marketing,Associate,Vancouver
+E1057,Marketing,Manager,Vancouver
+E1058,Marketing,Specialist,Surrey
+E1059,Marketing,Associate,Remote
+E1060,Marketing,Associate,Remote
+E1061,Marketing,Associate,Remote
+E1062,Marketing,Associate,Remote
+E1063,Marketing,Specialist,Vancouver
+E1064,Marketing,Associate,Surrey
+E1065,Marketing,Associate,Remote
+E1066,Marketing,Associate,Burnaby
+E1067,Marketing,Manager,Remote
+E1068,Marketing,Manager,Vancouver
+E1069,Marketing,Manager,Vancouver
+E1070,Marketing,Manager,Burnaby
+E1071,Marketing,Associate,Remote
+E1072,Marketing,Manager,Burnaby
+E1073,Marketing,Associate,Remote
+E1074,Marketing,Associate,Remote
+E1075,Marketing,Director,Vancouver
+E1076,Marketing,Specialist,Vancouver
+E1077,Marketing,Manager,Burnaby
+E1078,Marketing,Associate,Vancouver
+E1079,Marketing,Associate,Burnaby
+E1080,Marketing,Associate,Burnaby
+E1081,Marketing,Associate,Surrey
+E1082,Marketing,Manager,Burnaby
+E1083,Marketing,Associate,Burnaby
+E1084,Marketing,Specialist,Surrey
+E1085,Finance,Manager,Vancouver
+E1086,Finance,Associate,Vancouver
+E1087,Finance,Associate,Surrey
+E1088,Finance,Manager,Burnaby
+E1089,Finance,Manager,Surrey
+E1090,Finance,Specialist,Vancouver
+E1091,Finance,Manager,Vancouver
+E1092,Finance,Manager,Burnaby
+E1093,Finance,Specialist,Burnaby
+E1094,Finance,Associate,Burnaby
+E1095,Finance,Specialist,Surrey
+E1096,Finance,Specialist,Surrey
+E1097,Finance,Associate,Remote
+E1098,Finance,Manager,Vancouver
+E1099,Finance,Specialist,Surrey
+E1100,Finance,Associate,Remote
+E1101,Finance,Associate,Vancouver
+E1102,Finance,Manager,Burnaby
+E1103,Finance,Specialist,Burnaby
+E1104,Finance,Associate,Vancouver
+E1105,Finance,Specialist,Vancouver
+E1106,Finance,Manager,Burnaby
+E1107,Finance,Associate,Remote
+E1108,Finance,Director,Burnaby
+E1109,Finance,Associate,Burnaby
+E1110,HR,Manager,Vancouver
+E1111,HR,Specialist,Remote
+E1112,HR,Manager,Burnaby
+E1113,HR,Associate,Vancouver
+E1114,HR,Manager,Burnaby
+E1115,HR,Associate,Burnaby
+E1116,HR,Associate,Burnaby
+E1117,HR,Associate,Surrey
+E1118,HR,Associate,Remote
+E1119,HR,Associate,Vancouver
+E1120,HR,Associate,Surrey
+E1121,HR,Associate,Vancouver
+E1122,HR,Specialist,Surrey
+E1123,HR,Specialist,Vancouver
+E1124,HR,Associate,Burnaby
+E1125,Customer Support,Associate,Burnaby
+E1126,Customer Support,Associate,Vancouver
+E1127,Customer Support,Specialist,Vancouver
+E1128,Customer Support,Specialist,Surrey
+E1129,Customer Support,Associate,Surrey
+E1130,Customer Support,Specialist,Burnaby
+E1131,Customer Support,Specialist,Burnaby
+E1132,Customer Support,Specialist,Surrey
+E1133,Customer Support,Associate,Burnaby
+E1134,Customer Support,Associate,Surrey
+E1135,Customer Support,Associate,Remote
+E1136,Customer Support,Specialist,Burnaby
+E1137,Customer Support,Specialist,Surrey
+E1138,Customer Support,Associate,Burnaby
+E1139,Customer Support,Associate,Vancouver
+E1140,Customer Support,Associate,Remote
+E1141,Customer Support,Associate,Burnaby
+E1142,Customer Support,Specialist,Remote
+E1143,Customer Support,Specialist,Vancouver
+E1144,Customer Support,Manager,Vancouver
+E1145,Customer Support,Manager,Remote
+E1146,Customer Support,Associate,Burnaby
+E1147,Customer Support,Associate,Remote
+E1148,Customer Support,Specialist,Surrey
+E1149,Customer Support,Specialist,Remote
+E1150,Customer Support,Manager,Remote
+E1151,Customer Support,Associate,Surrey
+E1152,Customer Support,Specialist,Surrey
+E1153,Customer Support,Specialist,Surrey
+E1154,Customer Support,Associate,Surrey
+E1155,Customer Support,Manager,Vancouver
+E1156,Customer Support,Associate,Burnaby
+E1157,Customer Support,Associate,Remote
+E1158,Customer Support,Associate,Remote
+E1159,Customer Support,Associate,Vancouver
+E1160,Customer Support,Manager,Remote
+E1161,Customer Support,Associate,Remote
+E1162,Customer Support,Manager,Remote
+E1163,Customer Support,Specialist,Burnaby
+E1164,Customer Support,Associate,Surrey
+E1165,Customer Support,Associate,Remote
+E1166,Customer Support,Specialist,Remote
+E1167,Customer Support,Specialist,Remote
+E1168,Customer Support,Specialist,Vancouver
+E1169,Customer Support,Manager,Burnaby
+E1170,Customer Support,Associate,Remote
+E1171,Customer Support,Associate,Remote
+E1172,Customer Support,Associate,Remote
+E1173,Customer Support,Associate,Vancouver
+E1174,Customer Support,Director,Surrey
+E1175,Customer Support,Director,Vancouver
+E1176,Customer Support,Specialist,Burnaby
+E1177,Customer Support,Associate,Burnaby
+E1178,Customer Support,Associate,Vancouver
+E1179,Customer Support,Specialist,Surrey
+E1180,Customer Support,Associate,Vancouver
+E1181,Customer Support,Associate,Vancouver
+E1182,Customer Support,Manager,Remote
+E1183,Customer Support,Associate,Burnaby
+E1184,Customer Support,Associate,Surrey
+E1185,Customer Support,Associate,Vancouver
+E1186,Customer Support,Associate,Remote
+E1187,Customer Support,Specialist,Vancouver
+E1188,Customer Support,Manager,Remote
+E1189,Customer Support,Specialist,Remote
+E1190,Customer Support,Specialist,Remote
+E1191,Customer Support,Specialist,Remote
+E1192,Customer Support,Associate,Surrey
+E1193,Customer Support,Manager,Surrey
+E1194,Customer Support,Manager,Burnaby
+E1195,Operations,Specialist,Surrey
+E1196,Operations,Associate,Surrey
+E1197,Operations,Specialist,Surrey
+E1198,Operations,Associate,Surrey
+E1199,Operations,Associate,Burnaby
+E1200,Operations,Specialist,Remote
+E1201,Operations,Associate,Remote
+E1202,Operations,Associate,Vancouver
+E1203,Operations,Specialist,Surrey
+E1204,Operations,Specialist,Surrey
+E1205,Operations,Associate,Surrey
+E1206,Operations,Associate,Remote
+E1207,Operations,Associate,Burnaby
+E1208,Operations,Associate,Burnaby
+E1209,Operations,Associate,Surrey
+E1210,Operations,Director,Burnaby
+E1211,Operations,Associate,Burnaby
+E1212,Operations,Associate,Vancouver
+E1213,Operations,Associate,Remote
+E1214,Operations,Associate,Vancouver
+E1215,Operations,Associate,Burnaby
+E1216,Operations,Director,Surrey
+E1217,Operations,Manager,Remote
+E1218,Operations,Associate,Vancouver
+E1219,Operations,Manager,Vancouver
+E1220,Operations,Director,Vancouver
+E1221,Operations,Specialist,Burnaby
+E1222,Operations,Specialist,Remote
+E1223,Operations,Manager,Remote
+E1224,Operations,Associate,Vancouver
+E1225,Operations,Manager,Burnaby
+E1226,Operations,Specialist,Surrey
+E1227,Operations,Associate,Vancouver
+E1228,Operations,Associate,Remote
+E1229,Operations,Associate,Burnaby
+E1230,Operations,Associate,Surrey
+E1231,Operations,Specialist,Surrey
+E1232,Operations,Specialist,Burnaby
+E1233,Operations,Specialist,Surrey
+E1234,Operations,Manager,Vancouver
+E1235,Operations,Specialist,Surrey
+E1236,Operations,Associate,Remote
+E1237,Operations,Manager,Remote
+E1238,Operations,Associate,Vancouver
+E1239,Operations,Specialist,Vancouver
+E1240,Operations,Associate,Vancouver
+E1241,Operations,Associate,Vancouver
+E1242,Operations,Specialist,Burnaby
+E1243,Operations,Manager,Burnaby
+E1244,Operations,Director,Remote
+E1245,Operations,Associate,Surrey
+E1246,Operations,Associate,Surrey
+E1247,Operations,Associate,Remote
+E1248,Operations,Associate,Remote
+E1249,Operations,Associate,Surrey
+E1250,Operations,Associate,Vancouver
+E1251,Operations,Specialist,Vancouver
+E1252,Operations,Specialist,Remote
+E1253,Operations,Associate,Remote
+E1254,Operations,Specialist,Vancouver
+E1255,IT,Manager,Remote
+E1256,IT,Manager,Remote
+E1257,IT,Specialist,Burnaby
+E1258,IT,Specialist,Surrey
+E1259,IT,Associate,Vancouver
+E1260,IT,Associate,Vancouver
+E1261,IT,Manager,Surrey
+E1262,IT,Specialist,Surrey
+E1263,IT,Associate,Remote
+E1264,IT,Specialist,Remote
+E1265,IT,Specialist,Burnaby
+E1266,IT,Manager,Surrey
+E1267,IT,Associate,Surrey
+E1268,IT,Manager,Surrey
+E1269,IT,Specialist,Remote
+E1270,IT,Manager,Remote
+E1271,IT,Specialist,Remote
+E1272,IT,Associate,Surrey
+E1273,IT,Associate,Remote
+E1274,IT,Associate,Remote
+E1275,IT,Specialist,Remote
+E1276,IT,Associate,Burnaby
+E1277,IT,Specialist,Surrey
+E1278,IT,Manager,Remote
+E1279,IT,Associate,Burnaby
+E1280,Product,Associate,Burnaby
+E1281,Product,Associate,Remote
+E1282,Product,Specialist,Surrey
+E1283,Product,Associate,Surrey
+E1284,Product,Specialist,Remote
+E1285,Product,Associate,Surrey
+E1286,Product,Director,Vancouver
+E1287,Product,Specialist,Vancouver
+E1288,Product,Associate,Surrey
+E1289,Product,Specialist,Surrey
+E1290,Product,Associate,Remote
+E1291,Product,Specialist,Burnaby
+E1292,Product,Associate,Vancouver
+E1293,Product,Specialist,Remote
+E1294,Product,Manager,Burnaby
+E1295,Product,Associate,Vancouver
+E1296,Product,Manager,Remote
+E1297,Product,Associate,Remote
+E1298,Product,Manager,Surrey
+E1299,Product,Associate,Surrey
+E1300,Product,Associate,Remote
+E1301,Product,Associate,Surrey
+E1302,Product,Specialist,Surrey
+E1303,Product,Associate,Vancouver
+E1304,Product,Specialist,Vancouver
+E1305,Product,Manager,Surrey
+E1306,Product,Specialist,Burnaby
+E1307,Product,Specialist,Surrey
+E1308,Product,Specialist,Burnaby
+E1309,Product,Specialist,Surrey
+E1310,Product,Specialist,Vancouver
+E1311,Product,Associate,Surrey
+E1312,Product,Associate,Remote
+E1313,Product,Specialist,Surrey
+E1314,Product,Specialist,Surrey
+E1315,Product,Manager,Remote
+E1316,Product,Director,Surrey
+E1317,Product,Associate,Vancouver
+E1318,Product,Associate,Burnaby
+E1319,Product,Director,Surrey
